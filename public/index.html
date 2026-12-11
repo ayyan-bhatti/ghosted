@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghosted: is that job post even alive?</title>
+<meta name="description" content="Paste a job post. Ghosted shows you the signs that it's a scam, a ghost job, or the real thing, and points at the exact words.">
+<meta name="theme-color" content="#0f2c26">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fonts/redaction.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/ghosted.css">
+</head>
+<body>
+<header class="top"><a href="/" class="mark">Ghosted</a><a href="#check">Check a job</a></header>
+<main>
+  <section class="hero" id="hero">
+    <canvas id="ghost" aria-hidden="true"></canvas>
+    <h1 aria-label="Is anybody there?"><span class="ln" aria-hidden="true">Is anybody</span><span class="ln" aria-hidden="true">there?</span></h1>
+    <div class="pitch">
+      <p>Some job posts are scams. Some were never real jobs. Paste one in, and find out before you spend your Sunday on the cover letter.</p>
+      <a class="btn" href="#check">Check a job post</a>
+    </div>
+  </section>
+
+  <section class="desk" id="check" aria-label="Check a job post">
+    <form class="sheet" id="form">
+      <label for="post">The job post</label>
+      <textarea id="post" rows="9" maxlength="20000" placeholder="Paste the whole advert here, or a link to it" required></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <div class="row">
+        <button class="btn" id="go">Knock and see</button>
+        <p class="try">Just looking? Try <button type="button" data-s="ghost">a ghost job</button>, <button type="button" data-s="scam">a scam</button> or <button type="button" data-s="alive">a real one</button>.</p>
+      </div>
+    </form>
+
+    <div class="seance" id="seance" hidden>
+      <div class="verdict" aria-live="polite">
+        <h2 id="word" tabindex="-1"></h2>
+        <div class="vrow"><p id="line"></p>
+          <dl id="scores"></dl></div>
+      </div>
+      <div class="split">
+        <article class="paper" aria-label="The job post, with evidence marked"><div class="scan" id="scan" aria-hidden="true"></div><div id="text"></div></article>
+        <div class="side">
+          <ol id="finds"></ol>
+          <div class="note" id="note"><h3>Ask them this</h3><pre id="msg"></pre><button class="btn" id="copy" type="button">Copy message</button></div>
+          <button class="again" id="again" type="button">Check another post</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kinds" aria-label="What Ghosted looks for">
+    <h2>Three kinds of haunting</h2>
+    <div class="k"><h3 class="r20">The scam</h3><p>It wants your money, your bank details, or your passport. It's friendly, it's in a hurry, and it would rather talk on Telegram.</p></div>
+    <div class="k"><h3 class="r50">The ghost job</h3><p>The company is real and the job isn't. It's up to collect CVs, to look like they're growing, or because no one took it down.</p></div>
+    <div class="k"><h3 class="r100">The blur</h3><p>There may be a job in there. They just won't say what it pays, who you'd work for, or why the last person left.</p></div>
+  </section>
+
+  <section class="honest">
+    <h2>We show our working.</h2>
+    <p>There's no AI guessing here. Every mark comes from a rule you can read, and points at the words that set it off. The scores count warning signs. They can't prove what a company intends, and a clean result doesn't make a post safe.</p>
+    <p>We don't keep what you paste. We keep a one-way fingerprint, so if the same advert is still doing the rounds in three months, we can tell the next person.</p>
+  </section>
+</main>
+<footer><p class="bye" aria-hidden="true">Hello?</p><p id="tally"></p></footer>
+<script type="module" src="/js/hero.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

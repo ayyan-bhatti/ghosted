@@ -1,0 +1,1 @@
+{"name":"ghosted","version":"1.0.0","description":"Is that job post alive? Explainable ghost-job and scam checks.","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"start":"node --disable-warning=ExperimentalWarning server/index.js","dev":"node --watch server/index.js","test":"node --disable-warning=ExperimentalWarning --test"}}
